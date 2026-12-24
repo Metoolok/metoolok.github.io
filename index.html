@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metin Mert Turan</title>
+<meta name="claude:search" content="Personal portfolio website of an AI engineering student, in Turkish and English. Opens on a large draggable speech spectrogram that shows what a phone line removes from a voice, then walks through machine learning projects with measured results, skills and contact links. Black with strong blue. Also: CV site, developer portfolio, kişisel site.">
+<meta name="description" content="Metin Mert Turan, yapay zekâ mühendisliği öğrencisi. Ses, görüntü ve zaman serisi üzerine projeler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Renkler spektrogramdan geliyor: siyah, mavi, beyaz */
+:root{color-scheme:dark;--bg:#000;--ink:#f2f5ff;--soft:#a9b4d0;--line:#232c44;--hot:#8fb0ff;--tint:#0a1022;--blue:#2f63ff;--mark:#8fb0ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+h3{font-size:25px;line-height:1.2;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+html[lang=tr] body [lang=en],html[lang=en] body [lang=tr]{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#000;color:#fff}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:14px max(5vw,20px)}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{text-decoration:underline}
+.top nav a:first-child{font-weight:700;margin-right:auto}
+.lang{display:flex;gap:4px}.top hr{display:none;order:1;width:100%;margin:0;border:0}@media(max-width:760px){.top hr{display:block;order:2}.top nav a:nth-child(n+2){order:3!important}}
+.lang button{font:inherit;font-size:15px;min-width:44px;height:44px;border:0;border-radius:6px;background:none;color:#d5e0ff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#2456f5;color:#fff}
+.hello{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding:clamp(28px,5vw,64px) max(5vw,20px) clamp(28px,4vw,48px)}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.035em;font-weight:700}
+.hello p{max-width:34em;color:#d5e0ff}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;text-decoration:none;font-weight:500;border:1px solid #4c5a80}
+.go a:first-child{background:#2456f5;border-color:#2456f5;color:#fff}
+.go a:hover{border-color:#fff}
+.spec{position:relative;height:clamp(230px,40vh,420px);background:#000}
+.spec canvas{display:block;width:100%;height:100%}
+.spec input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:pan-y}
+.spec input::-webkit-slider-runnable-track{height:100%}
+.spec input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100%;background:linear-gradient(#fff,#fff) center/3px 100% no-repeat,radial-gradient(circle at center,#fff 0 13px,transparent 14px)}
+.spec input::-moz-range-track{height:100%;background:none}
+.spec input::-moz-range-thumb{width:44px;height:100%;border:0;border-radius:0;background:linear-gradient(#fff,#fff) center/3px 100% no-repeat,radial-gradient(circle at center,#fff 0 13px,transparent 14px)}
+.spec input:focus-visible{outline-offset:-4px}
+.spec span{position:absolute;right:12px;font-size:13px;color:#fff;background:#000;padding:1px 7px;border-radius:4px;pointer-events:none}
+.key{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 24px;padding:16px max(5vw,20px) 26px;font-size:15px;line-height:1.45;color:#d5e0ff}
+.key b{display:block;color:#fff;font-size:17px}
+.key p:nth-child(2){text-align:center;max-width:34em}
+.key p:last-child{text-align:right}
+@media(max-width:760px){.hello{grid-template-columns:minmax(0,1fr)}.key{grid-template-columns:1fr 1fr}.key p:nth-child(2){grid-row:2;grid-column:1/-1;text-align:left}.top nav{gap:0 20px}.lang{order:1}.top nav a:nth-child(n+2):not(:first-child){order:2}.top nav a:first-child{flex:1}}
+</style>
+<header class="top">
+  <nav aria-label="Menü">
+    <a href="#bas">Metin Mert Turan</a>
+    <a href="#projeler"><span lang="tr">Projeler</span><span lang="en">Projects</span></a>
+    <a href="#yakinda"><span lang="tr">Yakında</span><span lang="en">Soon</span></a>
+    <a href="#yetenekler"><span lang="tr">Yetenekler</span><span lang="en">Skills</span></a>
+    <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+    <hr>
+    <div class="lang"><button id="b-tr" aria-pressed="true" aria-label="Türkçe">TR</button><button id="b-en" aria-pressed="false" aria-label="English">EN</button></div>
+  </nav>
+  <div class="hello" id="bas">
+    <h1>Metin Mert Turan</h1>
+    <div>
+      <p lang="tr">Yapay zekâ mühendisliği 3. sınıf öğrencisiyim. Gürültülü görüntü, ses ve zaman serilerinden karar üreten sistemler kuruyorum ve bir modelin nerede bozulduğunu ölçmeyi önemsiyorum. Savunma sanayiinde yapay zekâ stajı arıyorum.</p>
+      <p lang="en">I'm a third-year AI engineering student. I build systems that turn noisy images, audio and time series into decisions, and I care about measuring where a model breaks. I'm looking for an AI internship in the defense industry.</p>
+      <div class="go">
+        <a href="#projeler"><span lang="tr">Projelerime bak</span><span lang="en">See my projects</span></a>
+        <a href="https://github.com/Metoolok">GitHub</a>
+        <a href="https://www.linkedin.com/in/metin-mert-turan-821334248">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="spec">
+    <canvas id="spec" width="1200" height="256" aria-hidden="true"></canvas>
+    <input id="cut" type="range" min="0" max="100" value="52" aria-label="Temiz ses ile telefon sesi arasındaki sınır / Boundary between clean and phone audio">
+    <span style="top:10px">8 kHz</span><span style="top:calc(57.5% - 11px)">3,4 kHz</span><span style="bottom:10px">0</span>
+  </div>
+  <div class="key">
+    <p><b><span lang="tr">Temiz kayıt</span><span lang="en">Clean recording</span></b><span lang="tr">Sesin tamamı duruyor</span><span lang="en">The whole voice is there</span></p>
+    <p><span lang="tr">Çizgiyi sürükle: telefon hattı, sahte sesi ele veren ayrıntıları siliyor. SesKalkan projemin çıkış noktası bu. (Temsilî spektrogram)</span><span lang="en">Drag the line: a phone line erases the detail that gives a fake voice away. My SesKalkan project started here. (Illustrative spectrogram)</span></p>
+    <p><b><span lang="tr">Telefon hattı</span><span lang="en">Phone line</span></b><span lang="tr">300–3400 Hz ve gürültü</span><span lang="en">300–3400 Hz plus noise</span></p>
+  </div>
+</header>
+
+<main>
+<style>
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 72px;margin-top:0}
+.big>div:first-child>*+*{margin-top:18px}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--hot)}
+.eer{display:grid;gap:24px;align-content:start}
+.eer div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:end}
+.eer strong{font-size:clamp(32px,4.4vw,48px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.eer i{grid-column:1/-1;height:18px;background:linear-gradient(var(--c),var(--c)) 0/var(--w) 100% no-repeat,#161e36}
+.eer strong{color:#fff}
+.note{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.big{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projeler"><div class="in big">
+  <div>
+    <h2>SesKalkan</h2>
+    <p lang="tr">Kayıtlı bir telefon konuşmasını dinleyip iki soruyu yanıtlayan prototip: Ses yapay zekâyla mı üretildi? Konuşma dolandırıcılık içeriyor mu? İki yanıtı birleştirip gerekçesiyle bir risk seviyesi veriyor.</p>
+    <p lang="en">A prototype that listens to a recorded phone call and answers two questions: was the voice made by AI, and is the conversation a scam? It merges both answers into a risk level and explains why.</p>
+    <p lang="tr">Temiz sesle eğitilen model telefonda ciddi biçimde bozuldu. Eğitim verisinin yarısını telefon kalitesine çevirmek kaybın yaklaşık yarısını geri kazandırdı.</p>
+    <p lang="en">A model trained on clean audio broke down badly on the phone. Converting half of the training data to phone quality won back about half of the loss.</p>
+    <p class="note" lang="tr">Sınırları: telefon koşulu simülasyondur ve ses modülü Türkçede hâlâ deneyseldir. Daha önce görülmemiş 15 senaryoda dolandırıcılık kuralları 11'ini doğru bildi.</p>
+    <p class="note" lang="en">Limits: the phone line is simulated, and the voice module is still experimental in Turkish. On 15 unseen scenarios the scam rules got 11 right.</p>
+    <p class="note">PyTorch, wav2vec 2.0, Whisper, scikit-learn, Gradio</p>
+    <div class="links"><a href="https://github.com/Metoolok/sesKalkan"><span lang="tr">SesKalkan'ın kodu ve demo videosu</span><span lang="en">SesKalkan code and demo video</span></a></div>
+  </div>
+  <figure class="eer">
+    <figcaption><b><span lang="tr">Sahte ses modelinin hata oranı (EER)</span><span lang="en">Error rate of the fake-voice model (EER)</span></b></figcaption>
+    <div style="--c:#2f63ff"><span><span lang="tr">Temiz sesle eğitildi, temiz seste denendi</span><span lang="en">Trained on clean, tested on clean</span></span><strong data-n="11.4">%11,4</strong><i style="--w:22.8%"></i></div>
+    <div style="--c:#fff"><span><span lang="tr">Temiz sesle eğitildi, telefonda denendi</span><span lang="en">Trained on clean, tested on phone</span></span><strong data-n="37.0">%37,0</strong><i style="--w:74%"></i></div>
+    <div style="--c:#8fb0ff"><span><span lang="tr">Yarısı telefon sesiyle eğitildi, telefonda denendi</span><span lang="en">Trained on half phone audio, tested on phone</span></span><strong data-n="23.8">%23,8</strong><i style="--w:47.6%"></i></div>
+    <p class="note"><span lang="tr">Çubuğun tamamı %50, yani rastgele tahmin. Kısa çubuk iyidir. Testteki sahte sesler, modelin eğitimde görmediği yöntemlerle üretildi.</span><span lang="en">A full bar is 50%, a coin toss. Shorter is better. The fake voices in the test come from methods the model never saw in training.</span></p>
+  </figure>
+</div></section>
+
+<style>
+.more{background:var(--tint)}
+.more .in>h2{margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px 56px;align-items:center;padding:36px 0;border-top:1px solid #232c44}
+.row:first-of-type{margin-top:28px}
+.row p{margin-top:10px;max-width:62ch}
+.row svg{display:block;width:100%;height:auto;color:var(--ink)}
+.row .links{margin-top:6px}
+.more .note{color:#a9b4d0}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.row svg{max-width:340px}}
+</style>
+<section class="band more"><div class="in">
+  <h2><span lang="tr">Diğer projelerim</span><span lang="en">More projects</span></h2>
+
+  <article class="row">
+    <svg viewBox="0 0 340 190" id="face" aria-hidden="true"></svg>
+    <div>
+      <h3><span lang="tr">Biyometrik geçiş sistemi</span><span lang="en">Biometric access system</span></h3>
+      <p lang="tr">Kameradaki yüzü tanıyıp geçişe izin veren sistem. Yüzü 68 noktayla hizalıyor, ResNet tabanlı dlib modeliyle 128 sayılık bir vektöre çeviriyor ve kayıtlı kişilerle karşılaştırıyor. Tamamı Docker içinde çalışıyor.</p>
+      <p lang="en">Recognises a face on camera and decides whether to grant access. It aligns the face with 68 points, turns it into a 128-number vector with dlib's ResNet-based model and compares it with enrolled users. It all runs in Docker.</p>
+      <p class="note">Python, OpenCV, dlib, Docker</p>
+      <div class="links"><a href="https://github.com/Metoolok/Dockerized-Biometric-Access-System"><span lang="tr">Biyometrik sistemin kodu</span><span lang="en">Biometric system code</span></a></div>
+    </div>
+  </article>
+
+  <article class="row">
+    <svg viewBox="0 0 340 190" id="anom" aria-hidden="true"></svg>
+    <div>
+      <h3><span lang="tr">Anomali tespit hattı</span><span lang="en">Anomaly detection pipeline</span></h3>
+      <p lang="tr">Zaman serisindeki aykırı noktaları buluyor. Önce mevsimselliği ve eğilimi ayırıyor (STL), kalan sinyali Isolation Forest ile inceliyor. Verinin dağılımı kaydığında PSI ölçüsüyle modelin yeniden eğitilmesi gerektiğini bildiriyor.</p>
+      <p lang="en">Finds outliers in time series. It separates season and trend first (STL), then checks what is left with an Isolation Forest. When the data distribution shifts, a PSI check warns that the model needs retraining.</p>
+      <p class="note">scikit-learn, statsmodels, pandas, Docker</p>
+      <div class="links"><a href="https://github.com/Metoolok/end-to-end-anomaly-pipeline"><span lang="tr">Anomali hattının kodu</span><span lang="en">Anomaly pipeline code</span></a></div>
+    </div>
+  </article>
+
+  <article class="row">
+    <svg viewBox="0 0 340 190" id="cyc" aria-hidden="true"></svg>
+    <div>
+      <h3>Feature Engineering Agent</h3>
+      <p lang="tr">Ham bir tabloyu modele hazır hale getiriyor: eksikleri dolduruyor, uygun ölçeklemeyi seçiyor, kategorileri kodluyor ve en bilgilendirici sütunları ayıklıyor. Ayları bir çember üzerine yerleştirdiği için aralık ile ocak yan yana kalıyor.</p>
+      <p lang="en">Turns a raw table into model-ready features: it fills gaps, picks a scaler, encodes categories and keeps the most informative columns. It places months on a circle, so December and January stay next to each other.</p>
+      <p class="note">pandas, scikit-learn, Streamlit</p>
+      <div class="links"><a href="https://github.com/Metoolok/FeatureEngineeringAgent"><span lang="tr">Agent'ın kodu</span><span lang="en">Agent code</span></a><a href="https://featureengineeringagent-mxfedphhbyycqpdfttqr2p.streamlit.app/"><span lang="tr">Canlı demo</span><span lang="en">Live demo</span></a></div>
+    </div>
+  </article>
+
+  <article class="row">
+    <svg viewBox="0 0 340 190" id="knap" aria-hidden="true"></svg>
+    <div>
+      <h3><span lang="tr">Bütçeyle futbolcu seçimi</span><span lang="en">Picking players on a budget</span></h3>
+      <p lang="tr">Sınırlı bütçeyle en yüksek toplam puanlı kadroyu kuran sırt çantası (knapsack) çözücüsü. Dynamic Programming ile Greedy yaklaşımı aynı veride karşılaştırıyor. DP beş denemenin hepsinde daha iyi kadro buldu, Greedy ise 23–89 kat daha hızlıydı.</p>
+      <p lang="en">A knapsack solver that builds the highest-rated squad within a budget. It compares Dynamic Programming with a Greedy approach on the same data. DP found the better squad in all five tests, while Greedy ran 23–89 times faster.</p>
+      <p class="note"><span lang="tr">Java, hazır kütüphane kullanmadan</span><span lang="en">Java, no external libraries</span></p>
+      <div class="links"><a href="https://github.com/Metoolok/knapsack-player-picker"><span lang="tr">Çözücünün kodu</span><span lang="en">Solver code</span></a></div>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.soon{background:#1440d6;color:#fff}
+.soon .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;margin-top:32px}
+.soon svg{display:block;width:100%;height:auto;background:#000;border-radius:6px;margin-bottom:22px}
+.soon article p{margin-top:10px;color:#e6ecff}
+.soon article .note{color:#d5e0ff}
+@media(max-width:760px){.soon .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soon" id="yakinda"><div class="in">
+  <h2><span lang="tr">Yakında yayında</span><span lang="en">Coming soon</span></h2>
+  <div class="two">
+    <article>
+      <svg viewBox="0 0 520 250" id="ship" aria-hidden="true"></svg>
+      <h3>UFUK</h3>
+      <p lang="tr">Deniz gözetleme projesi. Gemilerin yayınladığı konum bilgisini (AIS) uydu radar görüntüsüyle eşleştiriyor ve radarda görünüp konum yayınlamayan gemileri aday olarak işaretliyor. Emin olmadığında "belirsiz" diyor, son kararı insana bırakıyor.</p>
+      <p lang="en">A maritime surveillance project. It matches the positions ships broadcast (AIS) with satellite radar images and flags ships that show on radar but broadcast nothing as candidates. When it isn't sure it says "uncertain", and a human makes the final call.</p>
+      <p class="note"><span lang="tr">Kalman filtresi, YOLO, Sentinel-1, FastAPI, React</span><span lang="en">Kalman filter, YOLO, Sentinel-1, FastAPI, React</span></p>
+    </article>
+    <article>
+      <svg viewBox="0 0 520 250" id="dxf" aria-hidden="true"></svg>
+      <h3>LASERCAD-AI</h3>
+      <p lang="tr">Fotoğraftan ya da yazılı tariften lazer kesim çizimi (DXF) üretmeyi hedefleyen proje. Amaç, görseli katmanlara ayırıp her katmanı kesime hazır bir çizime çevirmek ve üst üste binen çizgileri yakalamak. Şu an planlama aşamasında.</p>
+      <p lang="en">A project that aims to turn a photo or a written description into a laser-cutting drawing (DXF). The goal is to split the picture into layers, make each one a cut-ready drawing and catch overlapping lines. It is in the planning stage.</p>
+      <p class="note">DXF, DWG, Streamlit</p>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 56px}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;font-size:20px;line-height:1.45;font-weight:500}
+@media(max-width:760px){.sk,dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="yetenekler"><div class="in sk">
+  <h2><span lang="tr">Kullandığım araçlar</span><span lang="en">Tools I work with</span></h2>
+  <dl>
+    <div><dt><span lang="tr">Diller</span><span lang="en">Languages</span></dt><dd>Python, Java, SQL</dd></div>
+    <div><dt><span lang="tr">Makine öğrenmesi</span><span lang="en">Machine learning</span></dt><dd>PyTorch, scikit-learn, Transformers, pandas, NumPy, statsmodels</dd></div>
+    <div><dt><span lang="tr">Görüntü, ses ve takip</span><span lang="en">Vision, audio, tracking</span></dt><dd>OpenCV, dlib, wav2vec 2.0, Whisper, librosa, <span lang="tr">Kalman filtresi</span><span lang="en">Kalman filter</span></dd></div>
+    <div><dt><span lang="tr">Uygulama ve araçlar</span><span lang="en">Apps and tooling</span></dt><dd>FastAPI, Streamlit, Gradio, Docker, Git, Linux</dd></div>
+    <div><dt><span lang="tr">Eğitim</span><span lang="en">Education</span></dt><dd><span lang="tr">Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi, Yapay Zekâ Mühendisliği, 3. sınıf</span><span lang="en">Adana Alparslan Türkeş Science and Technology University, AI Engineering, third year</span></dd></div>
+  </dl>
+</div></section>
+</main>
+
+<style>
+footer{background:#1440d6;color:#fff}
+footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+footer p{margin-top:16px;color:#d5e0ff;max-width:36em}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:14px 0;border-top:1px solid #7f9cff;text-decoration:none;font-size:20px;font-weight:500}
+footer li span{font-size:16px;font-weight:400;color:#d5e0ff}
+footer li a:hover{border-color:#fff;color:#fff}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band" id="iletisim"><div class="in">
+  <div>
+    <h2><span lang="tr">Staj için yazabilirsiniz</span><span lang="en">Write to me about an internship</span></h2>
+    <p lang="tr">Küçük hedefleri görüntüde bulmak, kaybetmeden takip etmek ve farklı sensörlerden gelen bilgiyi birleştirmek en çok ilgimi çeken konular. Adana'dayım.</p>
+    <p lang="en">Finding small targets in images, tracking them without losing them and combining information from different sensors interest me most. I'm based in Adana, Türkiye.</p>
+  </div>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/metin-mert-turan-821334248">LinkedIn <span>metin-mert-turan</span></a></li>
+    <li><a href="https://github.com/Metoolok">GitHub <span>Metoolok</span></a></li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+/* Dil düğmesi */
+const setLang=l=>{
+  document.documentElement.lang=l;
+  $('b-tr').setAttribute('aria-pressed',l==='tr');$('b-en').setAttribute('aria-pressed',l==='en');
+  document.querySelectorAll('[data-n]').forEach(e=>e.textContent=l==='tr'?'%'+e.dataset.n.replace('.',','):e.dataset.n+'%');
+  try{localStorage.setItem('dil',l)}catch{}
+};
+$('b-tr').onclick=()=>setLang('tr');$('b-en').onclick=()=>setLang('en');
+try{if(localStorage.getItem('dil')==='en')setLang('en')}catch{}
+
+/* Tekrarlanabilir rastgele sayı */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* Spektrogram: heceler + harmonikler + formantlar, sonra telefon bandı */
+const W=1200,H=256,stops=[[0,0,0],[6,18,70],[14,48,190],[36,96,255],[110,160,255],[200,220,255],[255,255,255]];
+const color=v=>{v=Math.max(0,Math.min(.9999,v))*6;const i=v|0,f=v-i;return stops[i].map((c,k)=>c+(stops[i+1][k]-c)*f)};
+const vow=[[750,1250,2600],[320,2250,3000],[480,900,2500],[520,1900,2600],[330,800,2350],[600,1500,2500]];
+const syl=[];for(let x=12;x<W;){const n=38+rnd()*52,s=rnd()<.42;if(s){syl.push({x,n:20+rnd()*16,s});x+=24}syl.push({x,n,v:vow[rnd()*6|0],w:vow[rnd()*6|0],f:205+rnd()*50,a:.75+rnd()*.3});x+=n+(rnd()<.2?34:5)}
+const clean=new Float32Array(W*H);
+for(const s of syl)for(let i=0;i<s.n&&s.x+i<W;i++){
+  const p=i/s.n,env=Math.pow(Math.sin(Math.PI*p),.55),x=s.x+i|0;
+  for(let y=0;y<H;y++){const f=(H-1-y)/H*8000;let e;
+    if(s.s)e=.62*Math.exp(-(((f-5900)/1700)**2))*(.55+.6*rnd());
+    else{const f0=s.f*(1.06-.16*p),har=Math.pow(.5+.5*Math.cos(2*Math.PI*f/f0),2.2);e=0;
+      for(let k=0;k<3;k++){const c=s.v[k]+(s.w[k]-s.v[k])*p*.6;e+=[1,.8,.55][k]*Math.exp(-(((f-c)/(170+k*90))**2))}
+      e=(e+.34*Math.exp(-f/3800))*(.28+.72*har)*s.a+.13*rnd()*Math.exp(-(((f-5200)/2600)**2))}
+    const q=y*W+x;clean[q]=Math.max(clean[q],e*env)}}
+const cv=$('spec'),cx=cv.getContext('2d'),A=cx.createImageData(W,H),B=cx.createImageData(W,H);
+for(let y=0;y<H;y++){const f=(H-1-y)/H*8000,band=1/(1+Math.exp((f-3400)/45))/(1+Math.exp((300-f)/35));
+  for(let x=0;x<W;x++){const q=y*W+x,c=clean[q],a=color(.05+c*.92+rnd()*.045),b=color(.015+band*(.2+c*.62+rnd()*.17));
+    for(let k=0;k<3;k++){A.data[q*4+k]=a[k];B.data[q*4+k]=b[k]}A.data[q*4+3]=B.data[q*4+3]=255}}
+const cut=$('cut'),draw=()=>{const w=cv.clientWidth||W,m=22/w,c=Math.round((m+(1-2*m)*cut.value/100)*W);cx.putImageData(B,0,0);if(c>0)cx.putImageData(A,0,0,0,0,c,H)};
+cut.oninput=draw;draw();const ro=new ResizeObserver(draw);ro.observe(cv);
+
+/* Küçük proje çizimleri */
+const dot=(x,y,r=3,c='currentColor')=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}"/>`,hot='var(--mark)';
+const arc=(n,cx,cy,rx,ry,a,b)=>Array.from({length:n},(_,i)=>{const t=(a+(b-a)*i/(n-1))*Math.PI/180;return dot(cx+rx*Math.cos(t),cy+ry*Math.sin(t),2)}).join('');
+/* 17 çene + 10 kaş + 9 burun + 12 göz + 20 ağız = 68 nokta */
+$('face').innerHTML=arc(17,95,76,62,96,180,0)+arc(5,68,62,18,10,200,340)+arc(5,122,62,18,10,200,340)
+ +[0,1,2,3].map(i=>dot(95,72+i*11,2.4)).join('')+arc(5,95,112,14,5,180,0)+arc(6,68,74,10,5,0,300)+arc(6,122,74,10,5,0,300)+arc(12,95,142,28,13,0,330)+arc(8,95,142,18,4,0,315)
+ +'<path d="M178 95h22m-7-6 7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/>'
+ +Array.from({length:128},(_,i)=>`<rect x="${216+i%8*14}" y="${15+(i>>3)*10}" width="12" height="8" fill="var(--blue)" opacity="${(.15+.85*rnd()).toFixed(2)}"/>`).join('');
+{const y=Array.from({length:120},(_,i)=>95-i*.16+Math.sin(i/6)*26+(rnd()-.5)*13),o={31:-46,74:52,103:-44};for(const k in o)y[k]+=o[k];
+$('anom').innerHTML=`<polyline points="${y.map((v,i)=>(10+i*2.69).toFixed(1)+','+v.toFixed(1)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`+Object.keys(o).map(k=>`<circle cx="${10+k*2.69}" cy="${y[k]}" r="8" fill="none" stroke="${hot}" stroke-width="3"/>`).join('')}
+$('cyc').innerHTML='<circle cx="170" cy="95" r="62" fill="none" stroke="currentColor" opacity=".35"/>'+Array.from({length:12},(_,i)=>{const t=(i+.5)/12*2*Math.PI-Math.PI/2,h=i===0||i===11;return dot(170+62*Math.cos(t),95+62*Math.sin(t),h?8:4.5,h?'var(--blue)':'currentColor')+`<text x="${(170+82*Math.cos(t)).toFixed(1)}" y="${(95+82*Math.sin(t)+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="${h?700:400}" fill="currentColor">${i+1}</text>`}).join('');
+$('knap').innerHTML=[[234,166],[417,390],[514,465],[582,572],[829,799]].map(([d,g],i)=>{const x=14+i*66,s=v=>v/829*140;return `<rect x="${x}" y="${160-s(d)}" width="23" height="${s(d)}" fill="var(--blue)"/><rect x="${x+25}" y="${160-s(g)}" width="23" height="${s(g)}" fill="currentColor" opacity=".55"/>`}).join('')
+ +`<rect x="14" y="173" width="11" height="11" fill="var(--blue)"/><text x="31" y="183" font-size="14" fill="currentColor">DP</text><rect x="70" y="173" width="11" height="11" fill="currentColor" opacity=".55"/><text x="87" y="183" font-size="14" fill="currentColor">Greedy</text>`;
+/* UFUK: AIS konumu olan gemiler ve konum yayınlamayan aday */
+{const hull=(x,y,a,o)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M-20-6H10L22 0 10 6H-20Z" ${o}/>`;
+const on=[[90,70,-18],[215,165,12],[330,60,30],[120,190,-40]];
+$('ship').innerHTML=Array.from({length:420},()=>`<circle cx="${(rnd()*520).toFixed(1)}" cy="${(rnd()*250).toFixed(1)}" r="1" fill="#2f63ff" opacity="${(.15+rnd()*.5).toFixed(2)}"/>`).join('')
++on.map(([x,y,a])=>`<path d="M${x} ${y}l${(-75*Math.cos(a*Math.PI/180)).toFixed(1)} ${(-75*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#8fb0ff" stroke-width="2" stroke-dasharray="3 6"/>`+hull(x,y,a,'fill="#8fb0ff"')).join('')
++hull(415,165,-25,'fill="#fff"')+'<path d="M378 143v-15h15M437 128h15v15M452 187v15h-15M393 202h-15v-15" fill="none" stroke="#fff" stroke-width="3"/><text x="415" y="226" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">AIS ?</text>'}
+/* LASERCAD-AI: üç katmana ayrılmış dağ manzarası, kesim çizgisi olarak */
+$('dxf').innerHTML=[[0,'M0 150 28 92 48 112 78 50 104 96 120 80 140 120V150Z'],[1,'M0 150V112C22 84 44 92 62 110S108 128 140 90V150Z'],[2,'M0 150V126C30 112 52 136 82 126S122 118 140 128V150Z']].map(([i,d])=>`<g transform="translate(${25+i*166} 28)" fill="none" stroke-width="2.5" stroke-linejoin="round"><path d="M0 0H140V150H0Z" stroke="#4c5a80" stroke-dasharray="4 5"/><path d="${d}" stroke="${['#2f63ff','#8fb0ff','#fff'][i]}"/>${i?'':'<circle cx="112" cy="32" r="14" stroke="#2f63ff"/>'}<text x="70" y="186" text-anchor="middle" font-size="16" fill="#fff" stroke="none">${i+1}</text></g>`).join('');
+}
+</script>
+</body>
+</html>
