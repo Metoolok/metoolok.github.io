@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Metin Mert Turan</title>
 <meta name="claude:search" content="Personal portfolio website of an AI engineering student, in Turkish and English. Opens on a large draggable speech spectrogram that shows what a phone line removes from a voice, then walks through machine learning projects with measured results, skills and contact links. Black with strong blue. Also: CV site, developer portfolio, kişisel site.">
-<meta name="description" content="Metin Mert Turan, yapay zekâ mühendisliği öğrencisi. Ses, görüntü ve zaman serisi üzerine projeler.">
+<meta name="description" content="Metin Mert Turan, yapay zekâ mühendisliği öğrencisi. Savunma alanına yönelik radar, görüntü, ses ve sensör birleştirme projeleri.">
+<meta property="og:title" content="Metin Mert Turan">
+<meta property="og:description" content="AI engineering student. Radar, computer vision, audio and sensor fusion projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metoolok.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
@@ -73,8 +77,8 @@ h1{font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.035em;font-we
   <div class="hello" id="bas">
     <h1>Metin Mert Turan</h1>
     <div>
-      <p lang="tr">Yapay zekâ mühendisliği 3. sınıf öğrencisiyim. Gürültülü görüntü, ses ve zaman serilerinden karar üreten sistemler kuruyorum ve bir modelin nerede bozulduğunu ölçmeyi önemsiyorum. Savunma sanayiinde yapay zekâ stajı arıyorum.</p>
-      <p lang="en">I'm a third-year AI engineering student. I build systems that turn noisy images, audio and time series into decisions, and I care about measuring where a model breaks. I'm looking for an AI internship in the defense industry.</p>
+      <p lang="tr">Yapay zekâ mühendisliği 3. sınıf öğrencisiyim. Gürültülü görüntü, ses ve zaman serilerinden karar üreten sistemler kuruyorum ve bir modelin nerede bozulduğunu ölçmeyi önemsiyorum. En çok savunma problemleriyle ilgileniyorum: hedef tespiti, takip ve sensör birleştirme. Savunma sanayiinde yapay zekâ stajı arıyorum.</p>
+      <p lang="en">I'm a third-year AI engineering student. I build systems that turn noisy images, audio and time series into decisions, and I care about measuring where a model breaks. Defense problems interest me most: target detection, tracking and sensor fusion. I'm looking for an AI internship in the defense industry.</p>
       <div class="go">
         <a href="#projeler"><span lang="tr">Projelerime bak</span><span lang="en">See my projects</span></a>
         <a href="https://github.com/Metoolok">GitHub</a>
@@ -108,7 +112,39 @@ h1{font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.035em;font-we
 .note{font-size:15px;color:var(--soft)}
 @media(max-width:760px){.big{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="projeler"><div class="in big">
+<style>
+.sea{background:var(--tint)}
+.sea svg{display:block;width:100%;height:auto;background:#000;border-radius:6px}
+.sea .state{display:inline-block;margin:0;padding:3px 12px;border:1px solid #4c5a80;border-radius:4px;font-size:15px;color:#d5e0ff}
+.sea dl div{grid-template-columns:minmax(0,1fr) auto}
+.sea dl{margin-top:18px}
+.sea dd{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.sea dl div{grid-template-columns:minmax(0,1fr) auto}}
+</style>
+<section class="band sea" id="projeler"><div class="in big">
+  <div>
+    <h2>UFUK</h2>
+    <p class="state"><span lang="tr">Geliştiriliyor</span><span lang="en">In progress</span></p>
+    <p lang="tr">Deniz gözetleme projesi. Gemilerin yayınladığı konum bilgisini (AIS) uydu radar görüntüsüyle eşleştiriyor ve radarda görünüp konum yayınlamayan gemileri aday olarak işaretliyor. Emin olmadığında "belirsiz" diyor, son kararı insana bırakıyor.</p>
+    <p lang="en">A maritime surveillance project. It matches the positions ships broadcast (AIS) with satellite radar images and flags ships that show on radar but broadcast nothing as candidates. When it isn't sure it says "uncertain", and a human makes the final call.</p>
+    <p lang="tr">Gemi takibi, canlı harita, radarda gemi tespiti ve radar-AIS eşleştirme çalışıyor. Sırada davranış anomalisi ve risk puanı var.</p>
+    <p lang="en">Ship tracking, the live map, ship detection on radar and radar-AIS matching work. Behaviour anomalies and a risk score come next.</p>
+    <p class="note" lang="tr">Sınırları: yalnızca iki radar sahnesinde denendi ve 50 metreden küçük gemilerin çoğunu kaçırıyor.</p>
+    <p class="note" lang="en">Limits: it has been tested on only two radar scenes and misses most ships under 50 metres.</p>
+    <p class="note"><span lang="tr">Kalman filtresi</span><span lang="en">Kalman filter</span>, YOLO, Sentinel-1, PyTorch, DuckDB, FastAPI, React</p>
+    <div class="links"><a href="https://github.com/Metoolok/ufuk"><span lang="tr">UFUK'un kodu ve sonuçları</span><span lang="en">UFUK code and results</span></a></div>
+  </div>
+  <div>
+    <svg viewBox="0 0 520 250" id="ship" aria-hidden="true"></svg>
+    <dl>
+      <div><dt><span lang="tr">Temizlenen AIS kaydı (bir gün, 2.632 gemi)</span><span lang="en">AIS records after cleaning (one day, 2,632 ships)</span></dt><dd><span lang="tr">8,65 milyon</span><span lang="en">8.65 million</span></dd></div>
+      <div><dt><span lang="tr">Radarda bulunan büyük gemi, ayar yapılan sahne</span><span lang="en">Large ships found on radar, tuned scene</span></dt><dd>25 / 28</dd></div>
+      <div><dt><span lang="tr">Aynı ölçüm, hiç görülmemiş sahne</span><span lang="en">Same measurement, unseen scene</span></dt><dd>10 / 14</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band"><div class="in big">
   <div>
     <h2>SesKalkan</h2>
     <p lang="tr">Kayıtlı bir telefon konuşmasını dinleyip iki soruyu yanıtlayan prototip: Ses yapay zekâyla mı üretildi? Konuşma dolandırıcılık içeriyor mu? İki yanıtı birleştirip gerekçesiyle bir risk seviyesi veriyor.</p>
@@ -147,8 +183,8 @@ h1{font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.035em;font-we
     <svg viewBox="0 0 340 190" id="face" aria-hidden="true"></svg>
     <div>
       <h3><span lang="tr">Biyometrik geçiş sistemi</span><span lang="en">Biometric access system</span></h3>
-      <p lang="tr">Kameradaki yüzü tanıyıp geçişe izin veren sistem. Yüzü 68 noktayla hizalıyor, ResNet tabanlı dlib modeliyle 128 sayılık bir vektöre çeviriyor ve kayıtlı kişilerle karşılaştırıyor. Tamamı Docker içinde çalışıyor.</p>
-      <p lang="en">Recognises a face on camera and decides whether to grant access. It aligns the face with 68 points, turns it into a 128-number vector with dlib's ResNet-based model and compares it with enrolled users. It all runs in Docker.</p>
+      <p lang="tr">Kameradaki yüzü tanıyıp geçişe izin veren sistem. Yüzü 68 noktayla hizalıyor, ResNet tabanlı dlib modeliyle 128 sayılık bir vektöre çeviriyor ve kayıtlı kişilerle karşılaştırıyor. Docker ile paketlendi.</p>
+      <p lang="en">Recognises a face on camera and decides whether to grant access. It aligns the face with 68 points, turns it into a 128-number vector with dlib's ResNet-based model and compares it with enrolled users. It is packaged with Docker.</p>
       <p class="note">Python, OpenCV, dlib, Docker</p>
       <div class="links"><a href="https://github.com/Metoolok/Dockerized-Biometric-Access-System"><span lang="tr">Biyometrik sistemin kodu</span><span lang="en">Biometric system code</span></a></div>
     </div>
@@ -158,21 +194,10 @@ h1{font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.035em;font-we
     <svg viewBox="0 0 340 190" id="anom" aria-hidden="true"></svg>
     <div>
       <h3><span lang="tr">Anomali tespit hattı</span><span lang="en">Anomaly detection pipeline</span></h3>
-      <p lang="tr">Zaman serisindeki aykırı noktaları buluyor. Önce mevsimselliği ve eğilimi ayırıyor (STL), kalan sinyali Isolation Forest ile inceliyor. Verinin dağılımı kaydığında PSI ölçüsüyle modelin yeniden eğitilmesi gerektiğini bildiriyor.</p>
-      <p lang="en">Finds outliers in time series. It separates season and trend first (STL), then checks what is left with an Isolation Forest. When the data distribution shifts, a PSI check warns that the model needs retraining.</p>
+      <p lang="tr">Zaman serisindeki aykırı noktaları buluyor. Önce mevsimselliği ve eğilimi ayırıyor (STL), kalan sinyali Isolation Forest ile inceliyor. Verinin dağılımı kaydığında PSI ölçüsüyle modelin yeniden eğitilmesi gerektiğini bildiriyor. Etiketli taksi verisinde beş olayın üçünü buldu, alarmların çoğu ise yanlıştı.</p>
+      <p lang="en">Finds outliers in time series. It separates season and trend first (STL), then checks what is left with an Isolation Forest. When the data distribution shifts, a PSI check warns that the model needs retraining. On labelled taxi data it found three of five events, but most alarms were false.</p>
       <p class="note">scikit-learn, statsmodels, pandas, Docker</p>
       <div class="links"><a href="https://github.com/Metoolok/end-to-end-anomaly-pipeline"><span lang="tr">Anomali hattının kodu</span><span lang="en">Anomaly pipeline code</span></a></div>
-    </div>
-  </article>
-
-  <article class="row">
-    <svg viewBox="0 0 340 190" id="cyc" aria-hidden="true"></svg>
-    <div>
-      <h3>Feature Engineering Agent</h3>
-      <p lang="tr">Ham bir tabloyu modele hazır hale getiriyor: eksikleri dolduruyor, uygun ölçeklemeyi seçiyor, kategorileri kodluyor ve en bilgilendirici sütunları ayıklıyor. Ayları bir çember üzerine yerleştirdiği için aralık ile ocak yan yana kalıyor.</p>
-      <p lang="en">Turns a raw table into model-ready features: it fills gaps, picks a scaler, encodes categories and keeps the most informative columns. It places months on a circle, so December and January stay next to each other.</p>
-      <p class="note">pandas, scikit-learn, Streamlit</p>
-      <div class="links"><a href="https://github.com/Metoolok/FeatureEngineeringAgent"><span lang="tr">Agent'ın kodu</span><span lang="en">Agent code</span></a><a href="https://featureengineeringagent-mxfedphhbyycqpdfttqr2p.streamlit.app/"><span lang="tr">Canlı demo</span><span lang="en">Live demo</span></a></div>
     </div>
   </article>
 
@@ -186,34 +211,37 @@ h1{font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.035em;font-we
       <div class="links"><a href="https://github.com/Metoolok/knapsack-player-picker"><span lang="tr">Çözücünün kodu</span><span lang="en">Solver code</span></a></div>
     </div>
   </article>
+  <article class="row">
+    <svg viewBox="0 0 340 190" id="cyc" aria-hidden="true"></svg>
+    <div>
+      <h3>Feature Engineering Agent</h3>
+      <p lang="tr">Ham bir tabloyu modele hazır hale getiriyor: eksikleri dolduruyor, uygun ölçeklemeyi seçiyor, kategorileri kodluyor ve en bilgilendirici sütunları ayıklıyor. Ayları bir çember üzerine yerleştirdiği için aralık ile ocak yan yana kalıyor.</p>
+      <p lang="en">Turns a raw table into model-ready features: it fills gaps, picks a scaler, encodes categories and keeps the most informative columns. It places months on a circle, so December and January stay next to each other.</p>
+      <p class="note">pandas, scikit-learn, Streamlit</p>
+      <div class="links"><a href="https://github.com/Metoolok/FeatureEngineeringAgent"><span lang="tr">Agent'ın kodu</span><span lang="en">Agent code</span></a><a href="https://featureengineeringagent-mxfedphhbyycqpdfttqr2p.streamlit.app/"><span lang="tr">Canlı demo</span><span lang="en">Live demo</span></a></div>
+    </div>
+  </article>
 </div></section>
 
 <style>
 .soon{background:#1440d6;color:#fff}
-.soon .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;margin-top:32px}
-.soon svg{display:block;width:100%;height:auto;background:#000;border-radius:6px;margin-bottom:22px}
+.soon article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;margin-top:32px}
+.soon svg{display:block;width:100%;height:auto;background:#000;border-radius:6px}
 .soon article p{margin-top:10px;color:#e6ecff}
 .soon article .note{color:#d5e0ff}
-@media(max-width:760px){.soon .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.soon article{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band soon" id="yakinda"><div class="in">
-  <h2><span lang="tr">Yakında yayında</span><span lang="en">Coming soon</span></h2>
-  <div class="two">
-    <article>
-      <svg viewBox="0 0 520 250" id="ship" aria-hidden="true"></svg>
-      <h3>UFUK</h3>
-      <p lang="tr">Deniz gözetleme projesi. Gemilerin yayınladığı konum bilgisini (AIS) uydu radar görüntüsüyle eşleştiriyor ve radarda görünüp konum yayınlamayan gemileri aday olarak işaretliyor. Emin olmadığında "belirsiz" diyor, son kararı insana bırakıyor.</p>
-      <p lang="en">A maritime surveillance project. It matches the positions ships broadcast (AIS) with satellite radar images and flags ships that show on radar but broadcast nothing as candidates. When it isn't sure it says "uncertain", and a human makes the final call.</p>
-      <p class="note"><span lang="tr">Kalman filtresi, YOLO, Sentinel-1, FastAPI, React</span><span lang="en">Kalman filter, YOLO, Sentinel-1, FastAPI, React</span></p>
-    </article>
+  <h2><span lang="tr">Sırada ne var</span><span lang="en">Up next</span></h2>
     <article>
       <svg viewBox="0 0 520 250" id="dxf" aria-hidden="true"></svg>
+      <div>
       <h3>LASERCAD-AI</h3>
       <p lang="tr">Fotoğraftan ya da yazılı tariften lazer kesim çizimi (DXF) üretmeyi hedefleyen proje. Amaç, görseli katmanlara ayırıp her katmanı kesime hazır bir çizime çevirmek ve üst üste binen çizgileri yakalamak. Şu an planlama aşamasında.</p>
       <p lang="en">A project that aims to turn a photo or a written description into a laser-cutting drawing (DXF). The goal is to split the picture into layers, make each one a cut-ready drawing and catch overlapping lines. It is in the planning stage.</p>
       <p class="note">DXF, DWG, Streamlit</p>
+      </div>
     </article>
-  </div>
 </div></section>
 
 <style>
@@ -227,8 +255,8 @@ dt{color:var(--soft)}dd{margin:0;font-size:20px;line-height:1.45;font-weight:500
   <h2><span lang="tr">Kullandığım araçlar</span><span lang="en">Tools I work with</span></h2>
   <dl>
     <div><dt><span lang="tr">Diller</span><span lang="en">Languages</span></dt><dd>Python, Java, SQL</dd></div>
-    <div><dt><span lang="tr">Makine öğrenmesi</span><span lang="en">Machine learning</span></dt><dd>PyTorch, scikit-learn, Transformers, pandas, NumPy, statsmodels</dd></div>
-    <div><dt><span lang="tr">Görüntü, ses ve takip</span><span lang="en">Vision, audio, tracking</span></dt><dd>OpenCV, dlib, wav2vec 2.0, Whisper, librosa, <span lang="tr">Kalman filtresi</span><span lang="en">Kalman filter</span></dd></div>
+    <div><dt><span lang="tr">Makine öğrenmesi</span><span lang="en">Machine learning</span></dt><dd>PyTorch, scikit-learn, Transformers, pandas, Polars, NumPy, statsmodels</dd></div>
+    <div><dt><span lang="tr">Radar, görüntü, ses ve takip</span><span lang="en">Radar, vision, audio, tracking</span></dt><dd>YOLO, Sentinel-1 SAR, OpenCV, dlib, wav2vec 2.0, Whisper, librosa, <span lang="tr">Kalman filtresi</span><span lang="en">Kalman filter</span></dd></div>
     <div><dt><span lang="tr">Uygulama ve araçlar</span><span lang="en">Apps and tooling</span></dt><dd>FastAPI, Streamlit, Gradio, Docker, Git, Linux</dd></div>
     <div><dt><span lang="tr">Eğitim</span><span lang="en">Education</span></dt><dd><span lang="tr">Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi, Yapay Zekâ Mühendisliği, 3. sınıf</span><span lang="en">Adana Alparslan Türkeş Science and Technology University, AI Engineering, third year</span></dd></div>
   </dl>
